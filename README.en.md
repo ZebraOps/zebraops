@@ -37,7 +37,7 @@ ZebraOps is an integrated operations platform for DevOps and SRE teams. It puts 
 | Release center | Repository → application → templates → environment → release task, with preflight, DryRun, snapshots and diff, rollback and a production approval gate | ZebraCICD |
 | Infrastructure | Kubernetes cluster/workload workbench, Linux nodes, container terminal, image registries, Git servers | ZebraCICD |
 | Knowledge base | Ingestion → structured chunking → hybrid vector + keyword retrieval → rerank → cited answers, versions and rollback | ZebraRAG |
-| AI tool surface | 257 routes → 241 actions / 46 tools graded read/write/destructive; writes need approval, verification and a rollback path | ZebraAgent (MCP) |
+| AI tool surface | 287 routes → 270 actions / 46 tools graded read/write/destructive; writes need approval, verification and a rollback path | ZebraAgent (MCP) |
 | Xiaoma assistant | Built-in chat assistant that reads real data, calls tools and returns a confirmation card for writes | ZebraAgent (assistant) |
 | Governance | Global logs, hot-reloaded platform settings, audit replay, incident and approval centers | ZebraAgent (agent_api) + ZebraAdmin |
 | Alerting | Alert intake/normalization/dedup/suppression/routing/on-call/aggregation — triggers, never executes remediation | ZebraAlert |
@@ -47,8 +47,8 @@ ZebraOps is an integrated operations platform for DevOps and SRE teams. It puts 
 
 **On "AI"**: the model-backed parts are the knowledge-base LLM (RAG) and the Xiaoma assistant. The tool surface is deterministic code invoked over MCP by an external harness; the platform makes no autonomous judgments. The demo stub proves the wiring, not model quality.
 
-> Scale figures are a **measured snapshot** (2026-11-20 baseline, source `zebra-agent/docs/CAPABILITY-PLAN.md`):
-> 257 routes / 241 actions / 46 tools / 129 writes / 122 verification rules / 0 uncovered.
+> Scale figures are a **measured snapshot** (re-extracted 2026-12-04, source `zebra-agent/docs/CAPABILITY-PLAN.md`):
+> 287 routes / 270 actions / 46 tools / 144 writes / 126 verification rules + 18 declared unverifiable / 0 uncovered.
 > Re-run the extraction script when routes change — README, website and the capability doc must share one source.
 
 ## 📦 What the demo stack contains
