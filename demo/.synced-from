@@ -1,0 +1,4 @@
+source: ZebraDemo
+demo_commit: 8dd5da2
+synced_at: 2026-12-04 23:10:00 +0800
+note: demo/ 是 ZebraDemo/demo 的拷贝（为了一眼能跑）。改动请先在 ZebraDemo 里做，再跑 scripts/sync-demo.sh，提交前跑 --check。

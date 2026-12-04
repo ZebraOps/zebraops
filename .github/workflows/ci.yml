@@ -6,22 +6,50 @@ on:
   pull_request:
 
 jobs:
-  lint:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: compose 文件能解析
+
+      - name: compose 能解析，且服务清单与文档口径一致
         run: |
           pip install --quiet pyyaml
           python - <<'PY'
-          import yaml
-          doc = yaml.safe_load(open("demo/docker-compose.demo.yml"))
-          services = doc["services"]
-          assert len(services) >= 12, f"服务数不对: {len(services)}"
-          print("services:", len(services))
+          import sys, yaml
+          doc = yaml.safe_load(open("demo/docker-compose.demo.yml", encoding="utf-8"))
+          services = set(doc["services"])
+          # 13 个常驻服务 + 1 个一次性种子任务（对应 README「演示栈包含什么」那张表）
+          expected = {
+              "web", "gateway", "rbac", "cicd", "rag", "agent-api", "xiaoma",
+              "alert", "job", "stub", "slow", "postgres", "redis", "seed",
+          }
+          missing, extra = expected - services, services - expected
+          if missing or extra:
+              print(f"服务清单不一致：缺 {sorted(missing)} 多 {sorted(extra)}")
+              print("改了演示栈就同步改 README 的容器表与这里的 expected")
+              sys.exit(1)
+          print(f"ok: {len(services)} 个服务（13 常驻 + seed）")
+
+          # 每个暴露端口都必须绑回环，演示栈不允许对外
+          bad = [f"{n}: {p}" for n, s in doc["services"].items()
+                 for p in (s.get("ports") or []) if not str(p).startswith("127.0.0.1:")]
+          if bad:
+              print("这些端口没绑 127.0.0.1：", bad)
+              sys.exit(1)
+          print("ok: 所有端口都绑回环")
           PY
+
       - name: 脚本语法
-        run: bash -n demo/seed/seed.sh && bash -n demo/verify.sh && echo ok
+        run: |
+          bash -n demo/up.sh demo/verify.sh demo/build-web.sh demo/seed/seed.sh
+          bash -n scripts/sync-demo.sh scripts/push-to-github.sh
+          echo ok
+
+      - name: demo 目录带来源标记
+        run: |
+          test -f demo/.synced-from || { echo "缺 demo/.synced-from，先跑 scripts/sync-demo.sh"; exit 1; }
+          grep -q '^demo_commit:' demo/.synced-from && echo ok

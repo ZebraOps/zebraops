@@ -1,4 +1,8 @@
 ZebraOps
-Copyright 2024-2026 Zebra
+Copyright 2024-2026 Chen Wenming (ZebraOps)
 
 This product includes software developed at ZebraOps (https://github.com/ZebraOps).
+
+Bundled third-party components keep their own licenses; see each repository's
+dependency manifests. The Apache-2.0 license in this repository covers the code,
+not the project marks — see TRADEMARK.md for name and logo usage.

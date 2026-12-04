@@ -1,30 +1,46 @@
-# ZebraOps（门面/演示栈）CI：校验演示 compose 可解析、Shell 脚本语法正确。
+# ZebraOps（门面/演示栈）CI：校验演示 compose 与文档口径一致、Shell 脚本语法正确。
 # 本仓库只有编排与文档，没有需要编译的业务代码。
+# 与 .github/workflows/ci.yml 保持同一套断言——两边绿的条件必须一样，否则会出现「GitHub 绿、GitLab 红」。
 stages:
   - verify
 
 default:
   retry: 2
+  image: python:3.11-slim
 
 validate:
   stage: verify
-  image: python:3.11-slim
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   script:
     - python -V
     - pip install -q pyyaml
     - |
       python - <<'PY'
-      import glob, sys, yaml
-      bad = 0
-      files = glob.glob("demo/*.yml") + glob.glob("demo/*.yaml")
-      if not files:
-          print("no compose files found")
-      for f in files:
-          try:
-              yaml.safe_load(open(f, encoding="utf-8"))
-              print("ok ", f)
-          except Exception as e:
-              print("ERR", f, e); bad += 1
-      sys.exit(1 if bad else 0)
+      import sys, yaml
+
+      doc = yaml.safe_load(open("demo/docker-compose.demo.yml", encoding="utf-8"))
+      services = set(doc["services"])
+      # 13 个常驻服务 + 1 个一次性种子任务（对应 README「演示栈包含什么」那张表）
+      expected = {
+          "web", "gateway", "rbac", "cicd", "rag", "agent-api", "xiaoma",
+          "alert", "job", "stub", "slow", "postgres", "redis", "seed",
+      }
+      missing, extra = expected - services, services - expected
+      if missing or extra:
+          print(f"服务清单不一致：缺 {sorted(missing)} 多 {sorted(extra)}")
+          print("改了演示栈就同步改 README 的容器表与这里的 expected")
+          sys.exit(1)
+      print(f"ok: {len(services)} 个服务（13 常驻 + seed）")
+
+      bad = [f"{n}: {p}" for n, s in doc["services"].items()
+             for p in (s.get("ports") or []) if not str(p).startswith("127.0.0.1:")]
+      if bad:
+          print("这些端口没绑 127.0.0.1：", bad)
+          sys.exit(1)
+      print("ok: 所有端口都绑回环")
       PY
-    - bash -n demo/up.sh demo/verify.sh demo/build-web.sh scripts/push-to-github.sh
+    - bash -n demo/up.sh demo/verify.sh demo/build-web.sh demo/seed/seed.sh
+    - bash -n scripts/sync-demo.sh scripts/push-to-github.sh
+    - test -f demo/.synced-from && grep -q '^demo_commit:' demo/.synced-from

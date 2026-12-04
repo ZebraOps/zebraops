@@ -11,7 +11,7 @@
 > 构建时从同级的服务源码仓库取代码。
 
 <!-- zebra-platform-map: 各仓库同一份，改一处要跟着改其余 9 个 -->
-> **ZebraOps 平台的一个服务。** 官网 <https://web.zops.org.cn> · 系统文档 <https://web.zops.org.cn/docs.html> · 一条命令起全套演示见 [ZebraDemo](https://github.com/ZebraOps/zebra-demo)
+> **ZebraOps 平台的一个服务。** 官网 <https://zops.org.cn> · 系统文档 <https://zops.org.cn/docs> · 一条命令起全套演示见 [ZebraDemo](https://github.com/ZebraOps/zebra-demo)
 
 | 服务 | 职责 | 端口 |
 | --- | --- | --- |
@@ -20,10 +20,10 @@
 | [ZebraCICD](https://github.com/ZebraOps/zebra-cicd) | 应用、构建、发布、K8s 集群与主机 | 4123 |
 | [ZebraRAG](https://github.com/ZebraOps/zebra-rag) | 知识库、切片、检索、评测 | 4124 |
 | [ZebraAgent](https://github.com/ZebraOps/zebra-agent) | 智能体、MCP 工具面、小马助手 | 4125 |
-| [ZebraAlert](https://github.com/ZebraOps/zebraalert) | 告警接入、归一、降噪、值班、事件 | 4127 |
-| [ZebraJob](https://github.com/ZebraOps/zebrajob) | 调度内核、多步编排、审批、重试 | 4128 |
+| [ZebraAlert](https://github.com/ZebraOps/zebra-alert) | 告警接入、归一、降噪、值班、事件 | 4127 |
+| [ZebraJob](https://github.com/ZebraOps/zebra-job) | 调度内核、多步编排、审批、重试 | 4128 |
 | [ZebraAdmin](https://github.com/ZebraOps/zebra-admin) | 控制台（React，唯一前端） | 4120 |
-| [ZebraWeb](https://github.com/ZebraOps/zebraweb) | 官网（静态单页，双语） | 5173 |
+| [ZebraWeb](https://github.com/ZebraOps/zebra-web) | 官网（静态多页，双语，Cloudflare Workers 托管） | — |
 | [**ZebraDemo**](https://github.com/ZebraOps/zebra-demo) | 演示栈编排 + 项目总览 | 8080 |
 
 [![ci](https://github.com/ZebraOps/zebra-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/ZebraOps/zebra-demo/actions/workflows/ci.yml)
@@ -40,7 +40,7 @@ AI 助手、审计」放在一个入口里，且所有 AI 动作都受 RBAC 与�
 | 发布中心 | 仓库 → 应用 → 构建/部署模板 → 环境 → 发布任务（preflight、DryRun、发布快照与 diff、失败回滚、生产审批闸门） | ZebraCICD |
 | 基础设施 | K8s 集群/工作负载工作台、Linux 节点、容器终端、镜像仓库、Git 站点（多平台） | ZebraCICD |
 | 知识库 | 文档入库 → 结构化切片 → 向量 + 关键词混合检索 → rerank → 带出处回答、版本与回滚 | ZebraRAG |
-| AI 工具面 | 253 路由 → 237 动作 / 43 工具（read/write/destructive 分级），写操作必须审批 + 验证 + 可回滚 | ZebraAgent（MCP） |
+| AI 工具面 | 257 接口 → 241 动作 / 46 工具（read/write/destructive 分级），写操作必须审批 + 验证 + 可回滚 | ZebraAgent（MCP） |
 | 小马助手 | 平台内置对话助手：读真实数据、能调工具、写操作给确认卡 | ZebraAgent（assistant） |
 | 平台治理 | 全局日志、平台设置（热生效）、审计回放、事件中心/审批中心 | ZebraAgent（agent_api + ZebraAdmin） |
 | 告警 | 告警接入/归一化/去重/抑制/路由/值班/事件聚合，只点火不处置 | ZebraAlert |
@@ -51,9 +51,13 @@ AI 助手、审计」放在一个入口里，且所有 AI 动作都受 RBAC 与�
 **关于 AI 的准确说法**：平台的「AI 能力」= 知识库的 LLM（RAG）+ 小马助手；工具面本身是确定性代码，
 外部 harness 通过 MCP 调它——不是平台自己在做判断。演示栈里模型走桩服务，只证明链路通，不代表模型效果。
 
+> 规模数字是一次**实测快照**（2026-11-20 基线，来源 `zebra-agent/docs/CAPABILITY-PLAN.md`）：
+> 257 接口 / 241 动作 / 46 工具 / 129 写操作 / 122 验证规则 / 未覆盖 0。
+> 接口变了要重跑抽取脚本再改这些数字，不要手抄——README、官网、能力文档三处必须同源。
+
 ## 📦 演示栈包含什么
 
-12 个容器 + 1 个一次性种子任务，全部绑 `127.0.0.1`，端口 5xxx，与开发栈完全隔离：
+13 个容器 + 1 个一次性种子任务，全部绑 `127.0.0.1`，端口 5xxx，与开发栈完全隔离：
 
 | 容器 | 端口 | 说明 |
 |---|---|---|
@@ -62,11 +66,19 @@ AI 助手、审计」放在一个入口里，且所有 AI 动作都受 RBAC 与�
 | demo-rbac / demo-cicd / demo-rag / demo-agent-api / demo-xiaoma / demo-stub | 5122–5126 / 5199 | 六个服务 + 模型桩 |
 | demo-alert | 5127 | 告警接入 / 治理 / 关联 / 推送 / 预案点火 |
 | demo-job | 5128 | 定时与编排：条件、验证、人工审批（含启动时自动建 3 条标准任务） |
+| demo-slow | —（仅容器网络内 5133） | 慢端点：给编排重试与指数退避做真实超时实验 |
 | demo-postgres / demo-redis | 55432 / 56379 | PG（七个库）+ Redis |
 
-验收（`bash demo/verify.sh          # 全部通过才 exit 0；写进去的数据会自己回收
-python scripts/demo_flow.py  # 5 分钟故事线：接入 → 降噪 → 并发编排（可用 --keep 留着看页面）`）覆盖：各服务 `/health`（5121–5128 全 200）、前端（8080/login 200）、
-告警链路（接入告警 → id=N，级别 P1）、调度器（任务数=3：探测 tick / 升级扫描 / 每日摘要）。
+验收（两条命令，输出可复现）：
+
+```bash
+bash demo/verify.sh          # 13 段断言，全绿才 exit 0；写进去的数据会自己回收
+python scripts/demo_flow.py  # 5 分钟故事线：接入 → 降噪 → 并发编排（可用 --keep 留着看页面）
+```
+
+`verify.sh` 覆盖：各服务 `/health`（5121–5128 全 200）、前端（8080/login 200）、
+告警链路（接入告警 → id=N，级别 P1）、调度器（任务数=3：探测 tick / 升级扫描 / 每日摘要）、
+接入向导与噪声静默草案、节假日批量、编排并发组、慢端点超时重试。
 
 > 两个已修的坑：① 网关会剥掉前缀——`/alert/health` 转发成 `/health`，所以 ZebraAlert / ZebraJob
 > 的 `rewrite` 写成前缀本身（`/alert`、`/job`），否则经网关全 404；② Windows/MSYS 下 curl 传中文
@@ -108,7 +120,7 @@ python scripts/demo_flow.py  # 5 分钟故事线：接入 → 降噪 → 并发�
 
 前置：各服务源码仓库在本机（演示栈会从它们取代码构建）。
 默认布局 = 服务仓库与本仓库同级（同级目录下有 `zebra-gateway` / `zebra-cicd` / `zebra-rbac` /
-`zebra-rag` / `zebra-admin` / `zebra-agent` / `zebraalert` / `zebrajob` 等）。
+`zebra-rag` / `zebra-admin` / `zebra-agent` / `zebra-alert` / `zebra-job` 等）。
 
 不一致就用环境变量指过去：
 
@@ -143,12 +155,20 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v
 卷 `zebrademo-*`，**不占用**开发栈的 4121-4126 / 15432 / 9080 / 5000 / 18080。
 
 细节在 [`demo/README.md`](demo/README.md)：端口表、演示数据、没有模型 key 怎么跑、改前端怎么重新出包。
+
+> `demo/` 是 ZebraDemo 仓库的**拷贝**（来源记在 `demo/.synced-from`）：改演示栈去 ZebraDemo 改，
+> 回来跑 `bash scripts/sync-demo.sh`；提交前 `bash scripts/sync-demo.sh --check` 必须通过。
 做过什么、踩过哪些坑在 [`demo/MAKING-OF.md`](demo/MAKING-OF.md)；验收输出与页面截图在 `evidence/`。
 
 ## 🌐 官网
 
-官网独立成仓库 **ZebraWeb**（`gitlab.com/zebra-ops/zebraweb`）：React + Vite、中英双语、黑白灰四色，
+官网独立成仓库 **ZebraWeb**（GitHub `zebra-web`）：React + Vite、中英双语、黑白灰四色，
 产品截图取自本项目演示环境。品牌基调与设计说明在 ZebraWeb 的 `docs/`。
+
+站点是纯静态产物，跑在 **Cloudflare Workers 静态资源**上（`[assets]` 指 `dist`，三个自定义域
+`zops.org.cn` / `www` / `web` 用 `[[routes]] custom_domain` 绑定），不依赖任何常驻机器：
+`npm run build && npx wrangler deploy` 两条命令。运维台与 Jenkins 仍走 Cloudflare Tunnel + Access，
+两件事不要混在一起讲。
 
 ## 🗺️ 仓库地图
 
@@ -156,24 +176,24 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v
 
 | # | 仓库 | 职责 | 建议 |
 |---|---|---|---|
-| 1 | **zebra-ops**（本仓库） | 项目门面 + 一键演示栈（编排 / 种子 / 验收） | 从这里开始：`bash demo/up.sh` |
-| 2 | [zebra-agent](https://github.com/ZebraOps/zebra-agent) | 工具面（43 个 MCP 工具）、控制面 API、小马助手、架构文档 | 想知道「AI 到底做了哪些事」看这里 |
-| 3 | [zebraalert](https://github.com/ZebraOps/zebraalert) | 告警接入与响应：归一化 / 去重 / 抑制 / 路由 / 值班 / 事件聚合 | 告警这条线的全部逻辑 |
-| 4 | [zebrajob](https://github.com/ZebraOps/zebrajob) | 薄调度内核：cron / interval、多步编排、审批与风险定档 | 定时任务与自愈的执行面 |
+| 1 | **zebraops**（本仓库） | 项目门面 + 一键演示栈（编排 / 种子 / 验收） | 从这里开始：`bash demo/up.sh` |
+| 2 | [zebra-agent](https://github.com/ZebraOps/zebra-agent) | 工具面（46 个 MCP 工具）、控制面 API、小马助手、架构文档 | 想知道「AI 到底做了哪些事」看这里 |
+| 3 | [zebra-alert](https://github.com/ZebraOps/zebra-alert) | 告警接入与响应：归一化 / 去重 / 抑制 / 路由 / 值班 / 事件聚合 | 告警这条线的全部逻辑 |
+| 4 | [zebra-job](https://github.com/ZebraOps/zebra-job) | 薄调度内核：cron / interval、多步编排、审批与风险定档 | 定时任务与自愈的执行面 |
 | 5 | [zebra-rbac](https://github.com/ZebraOps/zebra-rbac) | 统一权限：组织 / 角色 / 功能点 / 数据范围 | 所有「能不能点」都归它管 |
 | 6 | [zebra-cicd](https://github.com/ZebraOps/zebra-cicd) | 发布中心与基础设施（Go）：流水线、K8s 工作负载、审计 | 变更从哪里来 |
 | 7 | [zebra-rag](https://github.com/ZebraOps/zebra-rag) | 知识库（FastAPI + pgvector）：文档入库、切片、混合检索 | 问答与 SOP 的底座 |
 | 8 | [zebra-gateway](https://github.com/ZebraOps/zebra-gateway) | 统一网关（Go）：动态路由、JWT 校验、访问日志 | 所有流量的大门 |
 | 9 | [zebra-admin](https://github.com/ZebraOps/zebra-admin) | 运维控制台（React + antd）：黑白灰设计体系，菜单由 RBAC 驱动 | 界面在这里 |
-| 10 | [zebraweb](https://github.com/ZebraOps/zebraweb) | 官网与系统文档（React + Vite） | 对外形象 |
+| 10 | [zebra-web](https://github.com/ZebraOps/zebra-web) | 官网与系统文档（React + Vite） | 对外形象 |
 
-**远端**：主仓在私有 GitLab 组 `zebra-ops`（CI / Runner / 内网访问都在那边）；GitHub 是**镜像**，
-只多一个 remote，不改 origin、不重写历史：
+**远端**：两个远端各司其职——私有 GitLab 组 `zebra-ops` 是主仓（CI、Runner、内网访问都在那边），
+GitHub `ZebraOps` 是对外门面。两边的 `main` 保持同一个提交，不做历史重写：
 
 ```bash
 export GITHUB_OWNER=<用户名或组织>
 export GITHUB_TOKEN=...            # 或 echo <token> > ~/.github_token
-bash scripts/push-to-github.sh     # 全部；也可只推一个：bash scripts/push-to-github.sh zebraalert
+bash scripts/push-to-github.sh     # 全部；也可只推一个：bash scripts/push-to-github.sh zebra-alert
 ```
 
 脚本做的事：GitHub 上没有就建（带简介）、有就复用；然后 `main` + 当前分支 + tags 全推。
@@ -187,7 +207,7 @@ token 只拼进本次 push 的 URL，不写进 `.git/config`。
 | 用户手册（按菜单模块） | `docs/user-guide/` |
 | 部署 / 升级 / 备份 / 排障 / 配置 | `docs/operations/` |
 | 数据模型 | `docs/data-model.md` |
-| 商业化 / 法务（服务目录 / 报价 / SLA / 隐私 / 商标） | `docs/commercial/`、`docs/legal/`、`TRADEMARK.md` |
+| 商业化 / 法务（服务目录 / SLA / 隐私 / 商标，均为示例模板） | `docs/commercial/`、`docs/legal/`、`TRADEMARK.md` |
 | 整体架构与技术选型 | `zebra-agent/docs/ARCHITECTURE.md` |
 | 平台里到底有哪些 AI 能力、边界在哪 | `zebra-agent/docs/AI-NATIVE.md` |
 | 怎么运行、怎么排障、运维约定 | `zebra-agent/docs/OPERATIONS.md` |
@@ -199,7 +219,7 @@ token 只拼进本次 push 的 URL，不写进 `.git/config`。
 
 ## ✅ 验收
 
-一条命令跑完 16 项断言，逐条打印 OK / FAIL，**只在最后统一判退出码**（早期版本在第 7 段就 exit，
+一条命令跑完 13 段断言，逐条打印 OK / FAIL，**只在最后统一判退出码**（早期版本在第 7 段就 exit，
 后面追加的告警、调度检查从来没真正生效过）：
 
 ```bash
