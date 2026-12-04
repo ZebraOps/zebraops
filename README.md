@@ -26,7 +26,6 @@
 | [ZebraWeb](https://github.com/ZebraOps/zebra-web) | 官网（静态多页，双语，Cloudflare Workers 托管） | — |
 | [**ZebraDemo**](https://github.com/ZebraOps/zebra-demo) | 演示栈编排 + 项目总览 | 8080 |
 
-[![ci](https://github.com/ZebraOps/zebraops/actions/workflows/ci.yml/badge.svg)](https://github.com/ZebraOps/zebraops/actions/workflows/ci.yml)
 
 ## 🧭 这是什么
 

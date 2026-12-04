@@ -25,7 +25,6 @@ This repository is the **front door of ZebraOps**: a project overview plus a dem
 | [ZebraWeb](https://github.com/ZebraOps/zebra-web) | Website (static multi-page, bilingual, hosted on Cloudflare Workers) | — |
 | [**ZebraDemo**](https://github.com/ZebraOps/zebra-demo) | Demo stack orchestration + project overview | 8080 |
 
-[![ci](https://github.com/ZebraOps/zebraops/actions/workflows/ci.yml/badge.svg)](https://github.com/ZebraOps/zebraops/actions/workflows/ci.yml)
 
 ## 🧭 What ZebraOps is
 

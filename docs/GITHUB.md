@@ -45,6 +45,14 @@ bash scripts/push-to-github.sh zebraalert # 只推一个
 
 ## CI 在哪跑
 
+> 仓库现在是 **private**：GitHub 的徽章图（`badge.svg`）走 camo 代理、拿不到私有仓权限，README 里放上去就是一张裂图。
+> 所以徽章先撤了，等仓库转公开再加回来，一行：
+
+```markdown
+[![ci](https://github.com/ZebraOps/zebraops/actions/workflows/ci.yml/badge.svg)](https://github.com/ZebraOps/zebraops/actions/workflows/ci.yml)
+```
+
+
 **GitHub Actions 是唯一真正跑起来的 CI**（`.github/workflows/ci.yml`）：compose 服务清单精确断言、
 端口必须绑回环、脚本语法、`demo/.synced-from` 存在性。每次 push 到 `main` 都会跑，实测 20 秒内出结果。
 
