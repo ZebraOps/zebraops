@@ -43,6 +43,24 @@ bash scripts/push-to-github.sh zebraalert # 只推一个
 | zebra-web | 官网与系统文档（Cloudflare Workers 托管） |
 | zebraops | 项目门面 + 一键演示栈：13 容器、零 API key、与开发栈完全隔离 |
 
+## CI 在哪跑
+
+**GitHub Actions 是唯一真正跑起来的 CI**（`.github/workflows/ci.yml`）：compose 服务清单精确断言、
+端口必须绑回环、脚本语法、`demo/.synced-from` 存在性。每次 push 到 `main` 都会跑，实测 20 秒内出结果。
+
+GitLab 侧的 `.gitlab-ci.yml` 保留着，但**当前没有可用 runner**：这个免费账号名下的 pipeline 每次都是
+「0 job + failed」——不是配置写错（`ci/lint` 验证通过），是账号没有分配到共享 runner 的额度。
+为了让每次 push 不再挂一串红色感叹号，这个项目的 `jobs_enabled` 已关闭：
+
+```bash
+# 恢复（等有 runner 或买了额度之后）
+curl -X PUT -H "PRIVATE-TOKEN: $GITLAB_TOKEN" \
+  "https://gitlab.com/api/v4/projects/zebra-ops%2Fzebraops" \
+  -d "jobs_enabled=true"
+```
+
+同理，`zebraweb` 等其他仓的 GitLab pipeline 也是 0 job 失败——看 CI 结果统一去 GitHub。
+
 ## 推送前已经清理过的
 
 - **敏感信息**：全仓扫描无 `.env` / 私钥 / token 入库（`ZebraAdmin/.env` 是 Vite 前端配置，

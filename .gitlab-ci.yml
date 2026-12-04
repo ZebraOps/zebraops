@@ -1,6 +1,10 @@
 # ZebraOps（门面/演示栈）CI：校验演示 compose 与文档口径一致、Shell 脚本语法正确。
 # 本仓库只有编排与文档，没有需要编译的业务代码。
 # 与 .github/workflows/ci.yml 保持同一套断言——两边绿的条件必须一样，否则会出现「GitHub 绿、GitLab 红」。
+#
+# 现状（2026-12-04）：GitHub Actions 在跑；GitLab 侧这个账号没有可用 runner，
+# 每次 push 都是「0 job + failed」，因此项目的 jobs_enabled 已关闭（见 docs/GITHUB.md「CI 在哪跑」）。
+# 这份文件保留，等有 runner/额度时打开就能用。
 stages:
   - verify
 
