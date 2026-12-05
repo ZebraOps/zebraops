@@ -1,5 +1,7 @@
 # ZebraOps — Intelligent Operations Platform
 
+[![ci](https://github.com/ZebraOps/zebraops/actions/workflows/ci.yml/badge.svg)](https://github.com/ZebraOps/zebraops/actions/workflows/ci.yml)
+
 English | [中文](./README.md)
 
 This repository is the **front door of ZebraOps**: a project overview plus a demo stack that brings the whole platform up with one command.

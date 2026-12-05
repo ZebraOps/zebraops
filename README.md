@@ -1,5 +1,7 @@
 # ZebraOps 斑马智能运维平台
 
+[![ci](https://github.com/ZebraOps/zebraops/actions/workflows/ci.yml/badge.svg)](https://github.com/ZebraOps/zebraops/actions/workflows/ci.yml)
+
 [English](./README.en.md) | 中文
 
 本仓库是 **ZebraOps 平台的门面**：一份项目总览 + 一套**一条命令起全套**的演示栈。

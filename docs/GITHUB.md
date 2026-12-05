@@ -32,9 +32,9 @@ bash scripts/push-to-github.sh zebraalert # 只推一个
 
 | 仓 | GitHub 上的 About |
 |---|---|
-| zebra-agent | AI 原生智能运维平台：37 个 MCP 工具、RBAC、审计与写后回查 |
-| zebraalert | 告警接入与响应：归一化、去重、抑制、路由、值班、事件聚合 |
-| zebrajob | 薄调度内核：cron/interval、多步编排、审批与风险定档 |
+| zebra-agent | AI 原生智能运维平台：46 个 MCP 工具、RBAC、审计与写后回查 |
+| zebra-alert | 告警接入与响应：归一化、去重、抑制、路由、值班、事件聚合 |
+| zebra-job | 薄调度内核：cron/interval、多步编排、审批与风险定档 |
 | zebra-rbac | 统一权限服务：组织、角色、功能点、数据范围 |
 | zebra-cicd | 发布与变更治理：流水线、K8s 工作负载、审计 |
 | zebra-rag | 知识库与检索增强：文档入库、切片、混合检索 |
@@ -45,8 +45,7 @@ bash scripts/push-to-github.sh zebraalert # 只推一个
 
 ## CI 在哪跑
 
-> 仓库现在是 **private**：GitHub 的徽章图（`badge.svg`）走 camo 代理、拿不到私有仓权限，README 里放上去就是一张裂图。
-> 所以徽章先撤了，等仓库转公开再加回来，一行：
+> 仓库已转 **public**，徽章可以直接用了（私有仓时 camo 拿不到权限，会是一张裂图）。README 顶部已挂：
 
 ```markdown
 [![ci](https://github.com/ZebraOps/zebraops/actions/workflows/ci.yml/badge.svg)](https://github.com/ZebraOps/zebraops/actions/workflows/ci.yml)
