@@ -186,8 +186,8 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v
 | 9 | [zebra-admin](https://github.com/ZebraOps/zebra-admin) | 运维控制台（React + antd）：黑白灰设计体系，菜单由 RBAC 驱动 | 界面在这里 |
 | 10 | [zebra-web](https://github.com/ZebraOps/zebra-web) | 官网与系统文档（React + Vite） | 对外形象 |
 
-**远端**：两个远端各司其职——GitLab 组 `zebra-ops` 与 GitHub `ZebraOps` 各存一份 `main`，
-两边指向同一个提交，不做历史重写。**CI 只跑在 GitHub Actions**（GitLab 侧这个账号没有可用 runner，
+**远端**：GitHub `ZebraOps` 是公开主仓，GitLab 组 `zebra-ops` 保留一份私有镜像（备份用），
+两边 `main` 指向同一个提交。**CI 只跑在 GitHub Actions**（GitLab 侧这个账号没有可用 runner，
 pipeline 恒为 0 job 失败，已关闭 jobs_enabled，详见 `docs/GITHUB.md`）：
 
 ```bash

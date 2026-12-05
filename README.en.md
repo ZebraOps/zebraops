@@ -162,7 +162,7 @@ Ten repositories. Read in order — understand first, run next, detail last:
 | 9 | [zebra-admin](https://github.com/ZebraOps/zebra-admin) | Operations console (React + antd), black-and-white design system, RBAC-driven menus | The UI |
 | 10 | [zebra-web](https://github.com/ZebraOps/zebra-web) | Public website and system docs (React + Vite) | The public face |
 
-Both remotes keep the same `main`: the GitLab group `zebra-ops` and the GitHub account `ZebraOps`, same commit, no history rewriting. **CI runs on GitHub Actions only** — the GitLab account has no runner quota, so its pipelines are always 0-job failures and `jobs_enabled` is turned off (see `docs/GITHUB.md`):
+GitHub `ZebraOps` is the public home; the private GitLab group `zebra-ops` keeps a mirror. Both `main` branches point at the same commit. **CI runs on GitHub Actions only** — the GitLab account has no runner quota, so its pipelines are always 0-job failures and `jobs_enabled` is turned off (see `docs/GITHUB.md`):
 
 ```bash
 export GITHUB_OWNER=<user-or-org>

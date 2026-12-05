@@ -16,7 +16,7 @@
 - 演示栈容器数口径 12 → **13**（遗漏 `demo-slow`）；README 中英两版、`docs/GITHUB.md`、`docs/glossary.md` 同步
 - 能力数字与 `zebra-agent/docs/CAPABILITY-PLAN.md` 基线对齐：257 接口 / 241 动作 / 46 工具 / 129 写操作 / 122 验证规则，并标注快照日期
 - README 验收章节自相矛盾（「13 段」vs「16 项断言」）→ 统一为 13 段；断开的三反引号代码围栏
-- `LICENSE` 附录与 `NOTICE` 的著作权人由 `Zebra`（非法律主体）改为 `Chen Wenming (ZebraOps)`
+- `LICENSE` 附录与 `NOTICE` 的著作权人统一写成 `Zebra`（项目名义，11 个仓库一致）
 
 ### Changed
 - `docs/commercial/pricing.md` → `docs/internal/pricing.md`：内部报价区间不随公开仓库发布
