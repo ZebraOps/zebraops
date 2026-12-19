@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# 把本地仓库镜像到 GitHub（一次一个仓，或全部）。
+# 把本地仓库同步到 GitHub（一次一个仓，或全部 11 仓）。
 #
-# 为什么是「镜像」而不是「迁移」：
-#   GitLab 仍是主仓（CI、Runner、内部访问都在那边），GitHub 是对外展示与备份。
-#   所以这里只做「多推一个 remote」，不改 origin、不重写历史。
+# 说明：
+#   GitHub ZebraOps 组织为公开主仓（Apache-2.0），GitLab zebra-ops 组保留私有备份镜像。
+#   脚本只负责幂等建仓/复用并推送 github remote，不改 origin、不重写历史。
 #
 # 用法
-#   export GITHUB_OWNER=chenwenming            # 用户名或组织名
+#   export GITHUB_OWNER=ZebraOps                # 组织名或用户名
 #   export GITHUB_TOKEN=...                     # 或写进 ~/.github_token（不给 git 保存）
-#   bash scripts/push-to-github.sh              # 全部推送
-#   bash scripts/push-to-github.sh zebraalert   # 只推一个
+#   bash scripts/push-to-github.sh              # 全部 11 仓推送
+#   bash scripts/push-to-github.sh zebra-alert  # 只推一个
 #
 # 可选
 #   VISIBILITY=private|public   默认 public
@@ -39,16 +39,17 @@ fi
 # 仓库名 → 本地目录 → 一句话简介（GitHub 上的 About）
 # 顺序就是 GitHub 页面上给人的阅读顺序：先平台、再告警调度、后前端与演示。
 REPOS=(
-  "zebra-agent|F:/code/ZebraAgent|AI 原生智能运维平台：37 个 MCP 工具、RBAC、审计与写后回查"
-  "zebraalert|F:/code/zebraops/ZebraAlert|告警接入与响应：归一化、去重、抑制、路由、值班、事件聚合"
-  "zebrajob|F:/code/zebraops/ZebraJob|薄调度内核：cron/interval、多步编排、审批与风险定档"
+  "zebra-agent|F:/code/ZebraAgent|AI 原生智能运维平台：46 个契约 MCP 工具（总 51 个）、RBAC、审计与写后回查"
+  "zebra-alert|F:/code/zebraops/ZebraAlert|告警接入与响应：归一化、去重、抑制、路由、值班、事件聚合"
+  "zebra-job|F:/code/zebraops/ZebraJob|薄调度内核：cron/interval、多步编排、审批与风险定档"
   "zebra-rbac|F:/code/zebraops/ZebraRBAC|统一权限服务：组织、角色、功能点、数据范围"
   "zebra-cicd|F:/code/zebraops/ZebraCICD|发布与变更治理：流水线、K8s 工作负载、审计"
   "zebra-rag|F:/code/zebraops/ZebraRAG|知识库与检索增强：文档入库、切片、混合检索"
   "zebra-gateway|F:/code/zebraops/ZebraGateway|统一网关：路由、鉴权注入、限流与审计"
   "zebra-admin|F:/code/zebraops/ZebraAdmin|运维控制台前端：黑白灰设计体系、RBAC 驱动菜单"
-  "zebraweb|F:/code/zebraops/ZebraWeb|官网与系统文档"
-  "zebraops|F:/code/zebraops/ZebraDemo|一键演示栈：12 容器、零 API key、与开发栈完全隔离"
+  "zebra-web|F:/code/zebraops/ZebraWeb|官网与系统文档（Cloudflare Workers 静态多页）"
+  "zebra-demo|F:/code/zebraops/ZebraDemo|一键演示栈源仓：13 容器、零 API key、13 段验收"
+  "zebraops|F:/code/zebraops/zebraops|ZebraOps 项目门面 + 一键演示栈：13 容器、零 API key、与开发栈完全隔离"
 )
 
 api() { # api <method> <path> [body]
@@ -91,7 +92,7 @@ ensure_repo() { # ensure_repo <name> <desc>
     → github.com/settings/tokens 编辑该 token：
       Account permissions → Administration: Read and write
       Repository permissions → Contents: Read and write
-      Repository access → All repositories（或至少选中这 10 个）
+      Repository access → All repositories（或至少选中这 11 个）
 HINT
     echo "  创建失败：$(echo "$out" | head -3 | tr -d '\n')" >&2
     return 1

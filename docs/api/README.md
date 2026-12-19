@@ -51,4 +51,4 @@ ZebraOps 所有外部请求经网关（ZebraGateway）统一入口，网关做 J
 
 ## 与 AI 工具面的关系
 
-AI 可调用的动作不是手写的，而是从网关路由契约（`contracts/routes_actual.yaml`）生成的 `tools/catalog.yaml`（当前 43 工具 / 237 动作）。**改了接口必须重生成 catalog 并同步**，否则模型看不到新能力——见 `zebra-agent/README.md`「改了接口之后：工具目录要跟着更新」。
+AI 可调用的动作不是手写的，而是从网关路由契约（`contracts/routes_actual.yaml`，共 287 条业务路由）生成的 `tools/catalog.yaml`（当前 **46 个契约工具 / 270 个动作**；MCP Server 另注册 4 个控制面工具与 1 个 `rag_query`，共 **51 个 MCP 工具**）。**改了接口必须重生成 catalog 并同步**，否则模型看不到新能力——见 `zebra-agent/README.md`「改了接口之后：工具目录要跟着更新」。

@@ -1,7 +1,7 @@
 # 推送到 GitHub
 
-GitLab 仍是主仓（CI、Runner、内网访问都在那边）。GitHub 是**对外镜像**：
-多一个 remote，不改 `origin`，不重写历史。
+GitHub `ZebraOps` 组织为公开主仓（Apache-2.0，运行 GitHub Actions CI），私有 GitLab `zebra-ops` 组保留备份镜像：
+通过独立的 `github` remote 推送，不改 `origin`，不重写历史。
 
 ## 一次性准备
 
@@ -20,10 +20,10 @@ GitLab 仍是主仓（CI、Runner、内网访问都在那边）。GitHub 是**�
 ## 推送
 
 ```bash
-export GITHUB_OWNER=<用户名或组织>      # 例如 zebra-ops 或 chenwenming
+export GITHUB_OWNER=<用户名或组织>      # 例如 ZebraOps
 export GITHUB_TOKEN=$(cat ~/.github_token)
-bash scripts/push-to-github.sh            # 全部 10 个仓
-bash scripts/push-to-github.sh zebraalert # 只推一个
+bash scripts/push-to-github.sh             # 全部 11 个仓
+bash scripts/push-to-github.sh zebra-alert # 只推一个
 ```
 
 可调：`VISIBILITY=private|public`（默认 public）、`BRANCHES="main feat/x"`、`PROXY=...`。
@@ -32,7 +32,7 @@ bash scripts/push-to-github.sh zebraalert # 只推一个
 
 | 仓 | GitHub 上的 About |
 |---|---|
-| zebra-agent | AI 原生智能运维平台：46 个 MCP 工具、RBAC、审计与写后回查 |
+| zebra-agent | AI 原生智能运维平台：46 个契约 MCP 工具（总 51 个）、RBAC、审计与写后回查 |
 | zebra-alert | 告警接入与响应：归一化、去重、抑制、路由、值班、事件聚合 |
 | zebra-job | 薄调度内核：cron/interval、多步编排、审批与风险定档 |
 | zebra-rbac | 统一权限服务：组织、角色、功能点、数据范围 |
@@ -40,7 +40,8 @@ bash scripts/push-to-github.sh zebraalert # 只推一个
 | zebra-rag | 知识库与检索增强：文档入库、切片、混合检索 |
 | zebra-gateway | 统一网关：路由、鉴权注入、限流与审计 |
 | zebra-admin | 运维控制台前端：黑白灰设计体系、RBAC 驱动菜单 |
-| zebra-web | 官网与系统文档（Cloudflare Workers 托管） |
+| zebra-web | 官网与系统文档（Cloudflare Workers 静态多页） |
+| zebra-demo | 一键演示栈源仓：13 容器、零 API key、13 段验收 |
 | zebraops | 项目门面 + 一键演示栈：13 容器、零 API key、与开发栈完全隔离 |
 
 ## CI 在哪跑
@@ -66,7 +67,7 @@ curl -X PUT -H "PRIVATE-TOKEN: $GITLAB_TOKEN" \
   -d "jobs_enabled=true"
 ```
 
-同理，`zebraweb` 等其他仓的 GitLab pipeline 也是 0 job 失败——看 CI 结果统一去 GitHub。
+同理，`zebra-web` 等其他仓的 GitLab pipeline 也是 0 job 失败——看 CI 结果统一去 GitHub Actions。
 
 ## 推送前已经清理过的
 
@@ -79,6 +80,5 @@ curl -X PUT -H "PRIVATE-TOKEN: $GITLAB_TOKEN" \
 
 ## 还没做的（按需）
 
-- **CI**：GitHub Actions 还没配。要做的话最小集是每仓一条 `pytest` / `go test` / `tsc -b`。
-- **单仓 monorepo**：现在是一仓一库。合并成 monorepo 需要重写历史（`git subtree`），
-  且在 GitLab 还在用时会造成双份维护，暂不做。
+- **单仓 monorepo**：现在是 11 仓一仓一库。合并成 monorepo 需要重写历史（`git subtree`），
+  且在双远端并存时会造成双份维护，暂不做。

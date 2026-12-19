@@ -1,8 +1,8 @@
 # ZebraOps 文档规划
 
-> 全平台文档的**总纲**，统一在 `zebra-ops` 仓库维护。其他仓库的文档以本规划为索引，避免散、缺、过时。
-> 最后更新：2026-11-30 · 适用范围：全部 10 个仓库
-> **里程碑：M1（开源就绪）已完成**：SECURITY / CONTRIBUTING（总纲+各仓短版）/ CODE_OF_CONDUCT / CHANGELOG（10 仓）/ API 索引 / 快速开始。
+> 全平台文档的**总纲**，统一在 `zebraops` 仓库维护。其他仓库的文档以本规划为索引，避免散、缺、过时。
+> 最后更新：2026-12 · 适用范围：全部 11 个公开仓库
+> **里程碑：M1（开源就绪）已完成**：SECURITY / CONTRIBUTING（总纲+各仓短版）/ CODE_OF_CONDUCT / CHANGELOG（11 仓）/ API 索引 / 快速开始。
 > **里程碑：M2（可交付）已完成**：用户手册 / 部署 / 升级迁移 / 备份恢复 / 排障 / 配置参考 / 数据模型。
 > **里程碑：M3（商业化）已完成**：SLO / 服务目录 / 报价 / SLA+交付清单 / 隐私 / DPA / 商标政策。
 > **文档规划全部完成**：42 项清单已全部覆盖（Release Notes 为按发版填充的流程+模板）。
@@ -16,17 +16,17 @@ ZebraOps 是「开源核心 + 商业服务」的专业系统。一套专业系�
 - **外部开发者**不知道怎么参与 → CONTRIBUTING / ARCHITECTURE
 - **企业客户/采购**不敢用 → SECURITY / 隐私 / SLA / 服务目录
 
-当前已有一批高质量文档（架构、运维、RAG、测试、设计等），但**开源与商业化两端的"入口型文档"仍缺**（SECURITY、CONTRIBUTING、CHANGELOG、用户手册、SLA 等）。本规划给出全量清单、优先级、放置位置和模板骨架。
+本规划梳理了架构、运维、RAG、测试、设计以及开源治理与商业化两端的全部 42 项入口文档，给出全量清单、优先级、放置位置和模板骨架。
 
 ## 1. 文档分层（按读者）
 
 | 层 | 读者 | 代表文档 | 主要目录 |
 |---|---|---|---|
-| L1 产品/用户 | 最终用户 | 快速开始、用户手册、FAQ、术语表 | `zebra-ops/docs/user-guide/` |
-| L2 部署/运维 | SRE、交付工程师 | 部署、配置参考、Runbook、升级、备份、排障 | `zebra-ops/docs/operations/`、各仓 `docs/` |
+| L1 产品/用户 | 最终用户 | 快速开始、用户手册、FAQ、术语表 | `zebraops/docs/user-guide/` |
+| L2 部署/运维 | SRE、交付工程师 | 部署、配置参考、Runbook、升级、备份、排障 | `zebraops/docs/operations/`、各仓 `docs/` |
 | L3 开发 | 内部/外部开发者 | 架构、API、数据模型、开发指南、依赖拓扑 | `zebra-agent/docs/`、各仓 `docs/` |
-| L4 开源协作 | 社区贡献者 | CONTRIBUTING、CODE_OF_CONDUCT、SECURITY、CHANGELOG | 各仓根 + `zebra-ops/docs/` |
-| L5 商业/法务 | 客户、采购、法务 | 服务目录、SLA、隐私/DPA、商标政策 | `zebra-ops/docs/commercial/`、`legal/` |
+| L4 开源协作 | 社区贡献者 | CONTRIBUTING、CODE_OF_CONDUCT、SECURITY、CHANGELOG | 各仓根 + `zebraops/docs/` |
+| L5 商业/法务 | 客户、采购、法务 | 服务目录、SLA、隐私/DPA、商标政策 | `zebraops/docs/commercial/`、`legal/` |
 
 ## 2. 全量清单与现状
 
@@ -36,23 +36,23 @@ ZebraOps 是「开源核心 + 商业服务」的专业系统。一套专业系�
 | # | 文档 | 位置 | 优先级 | 状态 |
 |---|---|---|---|---|
 | 1 | README（各仓门面） | 各仓根 | P0 | ✅ |
-| 2 | 快速开始 / Quickstart | `zebra-ops/docs/user-guide/quickstart.md` | P0 | ✅ |
-| 3 | 用户手册 / User Guide（按模块：告警/发布/知识库/小马…） | `zebra-ops/docs/user-guide/` | P1 | ✅（docs/user-guide/） |
-| 4 | FAQ | `zebra-ops/docs/user-guide/faq.md` | P2 | ✅ |
-| 5 | 术语表 Glossary | `zebra-ops/docs/glossary.md` | P2 | ✅（docs/glossary.md） |
-| 6 | 错误码手册 | 各仓 `docs/errors.md`（gateway 已有表） | P2 | ✅（zebra-ops/docs/errors.md + 各仓 docs/errors.md） |
+| 2 | 快速开始 / Quickstart | `zebraops/docs/user-guide/quickstart.md` | P0 | ✅ |
+| 3 | 用户手册 / User Guide（按模块：告警/发布/知识库/小马…） | `zebraops/docs/user-guide/` | P1 | ✅（docs/user-guide/） |
+| 4 | FAQ | `zebraops/docs/user-guide/faq.md` | P2 | ✅ |
+| 5 | 术语表 Glossary | `zebraops/docs/glossary.md` | P2 | ✅（docs/glossary.md） |
+| 6 | 错误码手册 | 各仓 `docs/errors.md`（gateway 已有表） | P2 | ✅（`zebraops/docs/errors.md` + 各仓 `docs/errors.md`） |
 
 ### L2 部署 / 运维
 | # | 文档 | 位置 | 优先级 | 状态 |
 |---|---|---|---|---|
-| 7 | 部署指南（开发栈 / 演示栈 / 生产） | `zebra-ops/docs/operations/deploy.md` | P0 | ✅（operations/deploy.md） |
-| 8 | 配置参考 Reference | 各仓 `docs/configuration.md` + `zebra-ops/docs/operations/config.md` | P1 | ✅（operations/config.md + 各仓 docs/configuration.md） |
-| 9 | 运维 Runbook / 巡检 SOP | `zebra-ops/docs/operations/runbook.md` | P1 | ✅ |
-| 10 | 升级 / 迁移指南 | `zebra-ops/docs/operations/upgrade.md` | P1 | ✅（operations/upgrade.md） |
-| 11 | 备份与恢复 / 灾备 | `zebra-ops/docs/operations/backup-restore.md` | P1 | ✅（operations/backup-restore.md） |
-| 12 | 故障排查 Troubleshooting | `zebra-ops/docs/operations/troubleshooting.md` | P1 | ✅（operations/troubleshooting.md） |
-| 13 | 容量规划 / 性能调优 | `zebra-ops/docs/operations/capacity.md` | P2 | ✅（operations/capacity.md） |
-| 14 | SLA / SLO | `zebra-ops/docs/operations/slo.md` | P1 | ✅（operations/slo.md；合同级见 commercial/sla.md） |
+| 7 | 部署指南（开发栈 / 演示栈 / 生产） | `zebraops/docs/operations/deploy.md` | P0 | ✅（operations/deploy.md） |
+| 8 | 配置参考 Reference | 各仓 `docs/configuration.md` + `zebraops/docs/operations/config.md` | P1 | ✅（operations/config.md + 各仓 docs/configuration.md） |
+| 9 | 运维 Runbook / 巡检 SOP | `zebraops/docs/operations/runbook.md` | P1 | ✅ |
+| 10 | 升级 / 迁移指南 | `zebraops/docs/operations/upgrade.md` | P1 | ✅（operations/upgrade.md） |
+| 11 | 备份与恢复 / 灾备 | `zebraops/docs/operations/backup-restore.md` | P1 | ✅（operations/backup-restore.md） |
+| 12 | 故障排查 Troubleshooting | `zebraops/docs/operations/troubleshooting.md` | P1 | ✅（operations/troubleshooting.md） |
+| 13 | 容量规划 / 性能调优 | `zebraops/docs/operations/capacity.md` | P2 | ✅（operations/capacity.md） |
+| 14 | SLA / SLO | `zebraops/docs/operations/slo.md` | P1 | ✅（operations/slo.md；合同级见 commercial/sla.md） |
 
 ### L3 开发
 | # | 文档 | 位置 | 优先级 | 状态 |
@@ -60,11 +60,11 @@ ZebraOps 是「开源核心 + 商业服务」的专业系统。一套专业系�
 | 15 | 架构设计 Architecture | `zebra-agent/docs/ARCHITECTURE.md` | P0 | ✅ |
 | 16 | AI Native 设计 | `zebra-agent/docs/AI-NATIVE.md` | P0 | ✅ |
 | 17 | 系统地图 / 服务拓扑 | `zebra-agent/docs/SYSTEM-MAP.md` | P1 | ✅ |
-| 18 | API 参考（统一索引 + 各服务 OpenAPI） | `zebra-ops/docs/api/README.md` + 各仓 swag | P0 | ✅（索引已建，各服务 swag 按需生成） |
+| 18 | API 参考（统一索引 + 各服务 OpenAPI） | `zebraops/docs/api/README.md` + 各仓 swag | P0 | ✅（索引已建，各服务 swag 按需生成） |
 | 19 | 数据模型 / Schema | 各仓 `docs/schema.md`（cicd 19 表、rbac 19 模型…） | P1 | ✅（data-model.md 汇总 + 各仓 docs/schema.md） |
-| 20 | 开发指南 / 本地环境 | `zebra-ops/docs/development.md` | P1 | ✅（docs/development.md） |
+| 20 | 开发指南 / 本地环境 | `zebraops/docs/development.md` | P1 | ✅（docs/development.md） |
 | 21 | ADR 架构决策记录 | `zebra-agent/docs/adr/` | P2 | ✅（docs/adr/ 索引+模板+5 条） |
-| 22 | 代码规范 | `zebra-ops/docs/coding-standards.md` | P2 | ✅（docs/coding-standards.md） |
+| 22 | 代码规范 | `zebraops/docs/coding-standards.md` | P2 | ✅（docs/coding-standards.md） |
 | 23 | RAG 架构 | `zebra-agent/docs/RAG-ARCHITECTURE.md` | P1 | ✅ |
 | 24 | 测试策略 | `zebra-agent/docs/TESTING.md` | P1 | ✅ |
 | 25 | 问题登记 KNOWN-ISSUES | `zebra-agent/docs/known-issues/` | P1 | ✅ |
@@ -74,24 +74,24 @@ ZebraOps 是「开源核心 + 商业服务」的专业系统。一套专业系�
 | # | 文档 | 位置 | 优先级 | 状态 |
 |---|---|---|---|---|
 | 27 | LICENSE | 各仓根（Apache-2.0） | P0 | ✅ |
-| 28 | **SECURITY / 漏洞披露** | `zebra-ops/SECURITY.md` + 各仓 `SECURITY.md`（短，指总纲） | **P0** | ✅（总纲 + 各仓短版） |
-| 29 | **CONTRIBUTING** | `zebra-ops/CONTRIBUTING.md` + 各仓 `CONTRIBUTING.md`（短） | **P0** | ✅（总纲 + 各仓短版） |
-| 30 | **CODE_OF_CONDUCT** | `zebra-ops/CODE_OF_CONDUCT.md` | **P0** | ✅ |
-| 31 | **CHANGELOG** | 各仓 `CHANGELOG.md`（Keep a Changelog 格式） | **P0** | ✅（10 仓起始版已建） |
-| 32 | Release Notes | 各仓 Release 页 / `zebra-ops/docs/release-notes/` | P1 | ✅（docs/release-notes/ 流程+模板，按发版填） |
-| 33 | 商标 / 品牌使用政策 TRADEMARK | `zebra-ops/TRADEMARK.md` | P1 | ✅（TRADEMARK.md） |
-| 34 | 版本约定（SemVer） | `zebra-ops/docs/versioning.md` | P2 | ✅（docs/versioning.md） |
-| 35 | 治理 GOVERNANCE（可选） | `zebra-ops/GOVERNANCE.md` | P2 | ✅（GOVERNANCE.md） |
-| 36 | 镜像到 GitHub 说明 | `zebra-ops/docs/GITHUB.md` | P1 | ✅ |
+| 28 | **SECURITY / 漏洞披露** | `zebraops/SECURITY.md` + 各仓 `SECURITY.md`（短，指总纲） | **P0** | ✅（总纲 + 各仓短版） |
+| 29 | **CONTRIBUTING** | `zebraops/CONTRIBUTING.md` + 各仓 `CONTRIBUTING.md`（短） | **P0** | ✅（总纲 + 各仓短版） |
+| 30 | **CODE_OF_CONDUCT** | `zebraops/CODE_OF_CONDUCT.md` | **P0** | ✅ |
+| 31 | **CHANGELOG** | 各仓 `CHANGELOG.md`（Keep a Changelog 格式） | **P0** | ✅（11 仓起始版已建） |
+| 32 | Release Notes | 各仓 Release 页 / `zebraops/docs/release-notes/` | P1 | ✅（docs/release-notes/ 流程+模板，按发版填） |
+| 33 | 商标 / 品牌使用政策 TRADEMARK | `zebraops/TRADEMARK.md` | P1 | ✅（TRADEMARK.md） |
+| 34 | 版本约定（SemVer） | `zebraops/docs/versioning.md` | P2 | ✅（docs/versioning.md） |
+| 35 | 治理 GOVERNANCE（可选） | `zebraops/GOVERNANCE.md` | P2 | ✅（GOVERNANCE.md） |
+| 36 | 镜像到 GitHub 说明 | `zebraops/docs/GITHUB.md` | P1 | ✅ |
 
 ### L5 商业 / 法务
 | # | 文档 | 位置 | 优先级 | 状态 |
 |---|---|---|---|---|
-| 37 | 服务目录（咨询/定制/部署/支持） | `zebra-ops/docs/commercial/services.md` | P1 | ✅（commercial/services.md） |
+| 37 | 服务目录（咨询/定制/部署/支持） | `zebraops/docs/commercial/services.md` | P1 | ✅（commercial/services.md） |
 | 38 | 报价 / 计费说明 | `zebraops/docs/internal/pricing.md`（不进公开镜像） | P1 | ✅（已移到 `docs/internal/`） |
-| 39 | SLA 合同模板 / 交付清单 | `zebra-ops/docs/commercial/sla.md` | P2 | ✅（commercial/sla.md，模板） |
-| 40 | 隐私政策 Privacy | `zebra-ops/docs/legal/privacy.md` | P1 | ✅（legal/privacy.md，模板） |
-| 41 | 数据处理协议 DPA | `zebra-ops/docs/legal/dpa.md` | P2 | ✅（legal/dpa.md，模板） |
+| 39 | SLA 合同模板 / 交付清单 | `zebraops/docs/commercial/sla.md` | P2 | ✅（commercial/sla.md，模板） |
+| 40 | 隐私政策 Privacy | `zebraops/docs/legal/privacy.md` | P1 | ✅（legal/privacy.md，模板） |
+| 41 | 数据处理协议 DPA | `zebraops/docs/legal/dpa.md` | P2 | ✅（legal/dpa.md，模板） |
 | 42 | 品牌规范 | `zebra-web/logo/README-品牌规范.md`、`zebra-admin/docs/DESIGN-v3.md` | P1 | ✅ |
 
 ## 3. 优先级定义
@@ -102,7 +102,7 @@ ZebraOps 是「开源核心 + 商业服务」的专业系统。一套专业系�
 
 ## 4. 优先级 P0 模板骨架
 
-### 4.1 SECURITY.md（放 `zebra-ops/SECURITY.md`，各仓放短版指向它）
+### 4.1 SECURITY.md（放 `zebraops/SECURITY.md`，各仓放短版指向它）
 ```
 # Security Policy
 - 支持的版本（Supported Versions 表）
@@ -113,7 +113,7 @@ ZebraOps 是「开源核心 + 商业服务」的专业系统。一套专业系�
 - 已知安全设计（引用 AI-NATIVE 的 on-behalf-of / 审批闸门）
 ```
 
-### 4.2 CONTRIBUTING.md（放 `zebra-ops/CONTRIBUTING.md`）
+### 4.2 CONTRIBUTING.md（放 `zebraops/CONTRIBUTING.md`）
 ```
 # Contributing
 - 行为准则链接
@@ -125,7 +125,7 @@ ZebraOps 是「开源核心 + 商业服务」的专业系统。一套专业系�
 - 多仓协作约定（改接口要同步 catalog / 权限点）
 ```
 
-### 4.3 CODE_OF_CONDUCT.md（`zebra-ops/CODE_OF_CONDUCT.md`）
+### 4.3 CODE_OF_CONDUCT.md（`zebraops/CODE_OF_CONDUCT.md`）
 ```
 - 采用 Contributor Covenant v2.1（直接引用/嵌入）
 - 适用范围、期望行为、不可接受行为
@@ -142,7 +142,7 @@ ZebraOps 是「开源核心 + 商业服务」的专业系统。一套专业系�
 规则：只记用户可感知变化；接口变更必须单列 Breaking Changes
 ```
 
-### 4.5 部署指南 / 快速开始（`zebra-ops/docs/operations/deploy.md` + `user-guide/quickstart.md`）
+### 4.5 部署指南 / 快速开始（`zebraops/docs/operations/deploy.md` + `user-guide/quickstart.md`）
 ```
 - 三种形态：一键演示栈(demo) / 本地开发栈 / 生产部署
 - 前置依赖、端口、资源要求
@@ -151,7 +151,7 @@ ZebraOps 是「开源核心 + 商业服务」的专业系统。一套专业系�
 - 常见部署问题
 ```
 
-### 4.6 API 参考索引（`zebra-ops/docs/api/README.md`）
+### 4.6 API 参考索引（`zebraops/docs/api/README.md`）
 ```
 - 各服务 OpenAPI/Swagger 地址与生成方式（cicd/gateway swag，rag openapi，alert/job FastAPI /docs）
 - 统一网关入口前缀（/rbac /cicd /rag /alert /job /agent/api）
@@ -176,7 +176,7 @@ ZebraOps 是「开源核心 + 商业服务」的专业系统。一套专业系�
 
 - **格式**：全部 Markdown；每份顶部一句定位 + 最后更新时间。
 - **中英**：核心对外文档（README、用户手册、SECURITY、快速开始）中英双语；内部/运维/商业文档以中文为主。
-- **单一真源**：跨仓通用内容放 `zebra-ops/docs/`，各仓用短文件引用，避免多处重复后不一致。
+- **单一真源**：跨仓通用内容放 `zebraops/docs/`，各仓用短文件引用，避免多处重复后不一致。
 - **与版本绑定**：CHANGELOG 随发版更新；升级指南标注适用版本。
 - **更新触发点**：接口/配置/端口/权限点变更时，必须同步 API/配置/术语相关文档；发版必须补 CHANGELOG 与 Release Notes。
 
@@ -184,7 +184,7 @@ ZebraOps 是「开源核心 + 商业服务」的专业系统。一套专业系�
 
 | 里程碑 | 内容 | 目标 |
 |---|---|---|
-| **M1 开源就绪** | SECURITY / CONTRIBUTING / CODE_OF_CONDUCT（zebra-ops）+ 各仓 CHANGELOG 起始版 + API 索引 + 统一快速开始 | 可以公开仓库、接受外部贡献 |
+| **M1 开源就绪** | SECURITY / CONTRIBUTING / CODE_OF_CONDUCT（`zebraops`）+ 各仓 CHANGELOG 起始版 + API 索引 + 统一快速开始 | 可以公开仓库、接受外部贡献 |
 | **M2 可交付** | 用户手册 + 部署指南(生产) + 升级迁移 + 备份恢复 + 排障 + 配置参考 + 数据模型 | 可对外交付私有化部署 |
 | **M3 商业化** | SLO + 服务目录/报价 + 隐私政策 + 商标政策 + 交付清单 | 可签企业合同、报价 |
 

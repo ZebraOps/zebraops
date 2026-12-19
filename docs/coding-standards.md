@@ -36,7 +36,7 @@
 ## 5. 文档
 
 - Markdown；对外文档中英双语，内部文档中文为主。
-- 单一真源：通用内容放 `zebra-ops/docs/`，各仓短文件引用。
+- 单一真源：通用内容放 `zebraops/docs/`，各仓短文件引用。
 - 见 `DOCS-PLAN.md` 与 `CONTRIBUTING.md` 的自检清单。
 
 ## 6. 安全红线

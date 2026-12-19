@@ -4,11 +4,11 @@
 
 ## 1. 仓库布局
 
-10 个仓库放在同一父目录（演示栈与本地联调默认按此布局取代码）：
+11 个仓库放在同一父目录（演示栈与本地联调默认按此布局取代码）：
 
 ```
 Zebra/
-├── zebra-admin/   # 前端控制台（React 19 + antd）
+├── zebra-admin/   # 前端控制台（React 19 + antd 5）
 ├── zebra-gateway/ # 网关（Go）
 ├── zebra-rbac/    # 权限（FastAPI）
 ├── zebra-cicd/    # 发布/基础设施（Go）
@@ -16,8 +16,9 @@ Zebra/
 ├── zebra-agent/   # AI 层（MCP 工具面 + 控制面 + 小马）
 ├── zebra-alert/   # 告警（FastAPI）
 ├── zebra-job/     # 调度（FastAPI）
-├── zebra-web/     # 官网（React + Vite）
-└── zebra-ops/     # 门面 + 演示栈 + 文档
+├── zebra-web/     # 官网（React 18 + Vite 6，4 入口）
+├── zebra-demo/    # 一键演示栈编排源仓
+└── zebraops/      # 项目门面 + 同步演示栈 + 平台总文档
 ```
 
 ## 2. 前置工具
@@ -71,7 +72,7 @@ uv run alembic upgrade head       # rbac/rag/alert/job
 
 ## 6. 调试
 
-- 网关访问日志：`GET /admin/logs`（或前端「基础设施 → 全局日志」），带 `trace_id` 可串后端。
+- 网关访问日志：`GET /admin/logs`（或前端 `/governance/logs` 全局日志页），带 `trace_id` 可串后端。
 - AI 调用链：控制面 `/api/audit/traces`、`agent_tool_call`。
 - 前端请求：dev 下经 vite proxy，看浏览器 Network 与网关日志两头对。
 - **注意**：dev server（4120）是 HMR 源码，`pnpm build` 不影响它；验证以实际渲染为准（见 troubleshooting）。
