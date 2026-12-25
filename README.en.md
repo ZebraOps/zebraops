@@ -48,7 +48,7 @@ ZebraOps is an integrated operations platform for DevOps and SRE teams. It puts 
 | Governance | Global logs, hot-reloaded platform settings (`platform_config`, 30 items), audit replay, incident and approval centers | ZebraAgent (agent_api) + ZebraAdmin |
 | Alerting | Alert intake/normalization/dedup/suppression/routing/on-call/aggregation — triggers, never executes remediation | ZebraAlert |
 | Scheduling | Thin scheduler kernel: cron/interval, multi-step orchestration (with parallel groups), approval, risk grading and exponential backoff | ZebraJob |
-| Console | React 19 + antd 5 admin UI (7 top-level menu groups / 61 menu items / 69 frontend routes) | ZebraAdmin |
+| Console | React 19 + antd 5 admin UI (7 top-level menu groups / 46 page menu items (58 menu nodes total) / 52 page routes (76 route definitions total)) | ZebraAdmin |
 | Website | React 18 + Vite 6, 4 standalone HTML entries, bilingual, hosted on Cloudflare Workers static assets | ZebraWeb |
 
 **On "AI"**: the model-backed parts are the knowledge-base LLM (RAG) and the Xiaoma assistant. The tool surface is deterministic code invoked over MCP by an external harness; the platform makes no autonomous judgments. The demo stub proves the wiring, not model quality.
@@ -71,7 +71,14 @@ ZebraOps is an integrated operations platform for DevOps and SRE teams. It puts 
 | `demo-slow` | — (container network only, 5133) | Slow endpoint: real timeouts for step retries and exponential backoff |
 | `demo-postgres` / `demo-redis` | 55432 / 56379 | PostgreSQL 16 (6 business databases + default `postgres`, 7 total) + Redis 7 |
 
-`verify.sh` runs **13 sections**, each printing `OK` / `FAIL`, and only judges the exit code at the end: service `/health` (5121–5128 all 200), login & RBAC permissions, release-center data, Xiaoma SSE chat, frontend (8080/login 200), the alert pipeline (ingest → id=N, severity P1), the mapping wizard, noise-to-silence drafts, holiday batches, parallel groups with slow-endpoint retries, and scheduler status.
+Verification (two reproducible commands):
+
+```bash
+bash demo/verify.sh          # 13 assertion sections; exits 0 only when all pass, cleans up test rows
+python scripts/demo_flow.py  # 5-minute storyline: ingest → noise reduction → parallel orchestration (--keep to inspect UI)
+```
+
+`demo/verify.sh` runs **13 sections**, each printing `OK` / `FAIL`, and only judges the exit code at the end: service `/health` (5121–5128 all 200), login & RBAC permissions, release-center data, Xiaoma SSE chat, frontend (8080/login 200), the alert pipeline (ingest → id=N, severity P1), the mapping wizard, noise-to-silence drafts, holiday batches, parallel groups with slow-endpoint retries, and scheduler status.
 
 > Two fixed pitfalls: ① the gateway strips its prefix — `/alert/health` is forwarded as `/health`, so ZebraAlert/ZebraJob `rewrite` is the prefix itself (`/alert`, `/job`), otherwise every proxied call is a 404; ② on Windows/MSYS, curl with Chinese JSON returns 400, so the verification script uses ASCII summaries.
 
@@ -118,11 +125,11 @@ ZebraOps is an integrated operations platform for DevOps and SRE teams. It puts 
 Prerequisites: the service source repositories on the same machine (the demo builds from them).
 Default layout = the service repos are siblings of this repo (the sibling directory holds `zebra-gateway` / `zebra-cicd` / `zebra-rbac` / `zebra-rag` / `zebra-admin` / `zebra-agent` / `zebra-alert` / `zebra-job` …).
 
-If your layout differs, point at it:
+If your layout differs, point at it with absolute paths (Compose resolves relative paths in `docker-compose.demo.yml` from `demo/`):
 
 ```bash
-export ZEBRA_SRC_ROOT=..          # directory holding the service repos (default: sibling of this repo)
-export ZEBRA_AGENT_ROOT=../zebra-agent
+export ZEBRA_SRC_ROOT="$(cd .. && pwd)"          # directory holding the service repos (default: sibling of this repo)
+export ZEBRA_AGENT_ROOT="$(cd ../zebra-agent && pwd)"
 ```
 
 Bring the stack up (about 1 minute to all-healthy; first run builds images):
@@ -155,7 +162,7 @@ Details in [`demo/README.md`](demo/README.md): port table, what the demo data is
 
 The public website is a separate repository, **ZebraWeb** (GitHub `zebra-web`): React 18 + Vite 6, 4 standalone HTML entries, bilingual, black-and-white with safety-orange punctuation, with product screenshots from this demo environment. Brand direction and design notes live in ZebraWeb's `docs/`.
 
-The site itself is a plain static bundle served from **Cloudflare Workers static assets** (`[assets]` → `dist`, three custom domains bound with `[[routes]] custom_domain`), so it does not need any always-on machine: `npm run build && npx wrangler deploy`. The console and Jenkins still come through Cloudflare Tunnel + Access — two different things, do not conflate them.
+The site itself is a plain static bundle served from **Cloudflare Workers static assets** (`[assets]` → `dist`, three custom domains bound with `[[routes]] custom_domain`), so it does not need any always-on machine: `npm run build && npx wrangler deploy`.
 
 ## 🗺️ Repository map
 
@@ -194,10 +201,10 @@ The script creates the repo if missing (with a description), reuses it otherwise
 | Deployment / upgrade / backup / troubleshooting / config | `docs/operations/` |
 | Data model | `docs/data-model.md` |
 | Commercial support & legal (services / SLA / privacy / trademark) | `docs/commercial/`, `docs/legal/`, `TRADEMARK.md` |
-| Architecture and technology choices | `zebra-agent/docs/ARCHITECTURE.md` |
-| AI capabilities and their boundary | `zebra-agent/docs/AI-NATIVE.md` |
-| Running, troubleshooting, operations | `zebra-agent/docs/OPERATIONS.md` |
-| Roadmap and rebuild baseline | `zebra-agent/docs/ROADMAP.md` |
+| Architecture and technology choices | [`zebra-agent/docs/ARCHITECTURE.md`](https://github.com/ZebraOps/zebra-agent/blob/main/docs/ARCHITECTURE.md) |
+| AI capabilities and their boundary | [`zebra-agent/docs/AI-NATIVE.md`](https://github.com/ZebraOps/zebra-agent/blob/main/docs/AI-NATIVE.md) |
+| Running, troubleshooting, operations | [`zebra-agent/docs/OPERATIONS.md`](https://github.com/ZebraOps/zebra-agent/blob/main/docs/OPERATIONS.md) |
+| Roadmap and rebuild baseline | [`zebra-agent/docs/ROADMAP.md`](https://github.com/ZebraOps/zebra-agent/blob/main/docs/ROADMAP.md) |
 | Using and extending the demo stack | `demo/README.md` |
 | How the demo stack was built, and its pitfalls | `demo/MAKING-OF.md` |
 | Syncing to GitHub / pre-push cleanup | `docs/GITHUB.md` |
@@ -223,7 +230,7 @@ The script cleans up any temporary jobs and holiday rows it creates so repeated 
 - The demo stack does **not** connect to a real Jenkins, Harbor or Kubernetes cluster; release actions fail explicitly instead of silently succeeding.
 - The model is a stub: embeddings reflect only literal overlap, not retrieval quality.
 - Demo data (projects / applications / tasks) is fabricated and points at no real repository.
-- Every password, JWT secret and internal token is a demo-only value, in Compose defaults and `.env.demo.example`.
+- Every password, JWT secret and internal token is a demo-only value, in Compose defaults and `demo/.env.demo.example`.
 
 ## 📄 License
 

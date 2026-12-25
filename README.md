@@ -50,7 +50,7 @@ AI 助手、告警、调度、审计」放在一个入口里，且所有 AI 动�
 | 平台治理 | 全局日志、平台设置（`platform_config` 30 项热生效）、审计回放、事件中心/审批中心 | ZebraAgent（agent_api + ZebraAdmin） |
 | 告警 | 告警接入/归一化/去重/抑制/路由/值班/事件聚合，只点火不处置 | ZebraAlert |
 | 调度 | 薄调度内核：cron/interval、多步编排（含并发组）、审批与风险定档、指数退避重试 | ZebraJob |
-| 前端 | React 19 + antd 5 管理台（7 个一级菜单组 / 61 个菜单项 / 69 条前端路由） | ZebraAdmin |
+| 前端 | React 19 + antd 5 管理台（7 个一级菜单组 / 46 个页面菜单项（共 58 个菜单节点）/ 52 个页面路由（共 76 条路由定义）） | ZebraAdmin |
 | 官网 | React 18 + Vite 6，4 个独立 HTML 多页入口，中英双语，Cloudflare Workers 静态托管 | ZebraWeb |
 
 **关于 AI 的准确说法**：平台的「AI 能力」= 知识库的 LLM（RAG）+ 小马助手；工具面本身是确定性代码，
@@ -81,7 +81,7 @@ bash demo/verify.sh          # 13 段断言，全绿才 exit 0；写进去的数
 python scripts/demo_flow.py  # 5 分钟故事线：接入 → 降噪 → 并发编排（可用 --keep 留着看页面）
 ```
 
-`verify.sh` 覆盖：各服务 `/health`（5121–5128 全 200）、登录与权限、发布中心数据、小马 SSE、前端（8080/login 200）、
+`demo/verify.sh` 覆盖：各服务 `/health`（5121–5128 全 200）、登录与权限、发布中心数据、小马 SSE、前端（8080/login 200）、
 告警链路（接入告警 → id=N，级别 P1）、接入向导与噪声静默草案、节假日批量、编排并发组与慢端点超时重试、调度器状态。
 
 > 两个已修的坑：① 网关会剥掉前缀——`/alert/health` 转发成 `/health`，所以 ZebraAlert / ZebraJob
@@ -132,11 +132,11 @@ python scripts/demo_flow.py  # 5 分钟故事线：接入 → 降噪 → 并发�
 默认布局 = 服务仓库与本仓库同级（同级目录下有 `zebra-gateway` / `zebra-cicd` / `zebra-rbac` /
 `zebra-rag` / `zebra-admin` / `zebra-agent` / `zebra-alert` / `zebra-job` 等）。
 
-不一致就用环境变量指过去：
+不一致就用环境变量指过去（建议用绝对路径，因为直接跑 `docker compose -f demo/docker-compose.demo.yml` 时相对路径会从 `demo/` 目录解析）：
 
 ```bash
-export ZEBRA_SRC_ROOT=..          # 服务仓库所在目录（默认与本仓库同级）
-export ZEBRA_AGENT_ROOT=../zebra-agent
+export ZEBRA_SRC_ROOT="$(cd .. && pwd)"          # 服务仓库所在目录（默认与本仓库同级）
+export ZEBRA_AGENT_ROOT="$(cd ../zebra-agent && pwd)"
 ```
 
 起栈（约 1 分钟到全 healthy；首次要构建镜像）：
@@ -177,8 +177,7 @@ docker compose -p zebrademo -f demo/docker-compose.demo.yml down -v
 
 站点是纯静态产物，跑在 **Cloudflare Workers 静态资源**上（`[assets]` 指 `dist`，三个自定义域
 `zops.org.cn` / `www` / `web` 用 `[[routes]] custom_domain` 绑定），不依赖任何常驻机器：
-`npm run build && npx wrangler deploy` 两条命令。运维台与 Jenkins 仍走 Cloudflare Tunnel + Access，
-两件事不要混在一起讲。
+`npm run build && npx wrangler deploy` 两条命令。
 
 ## 🗺️ 仓库地图
 
@@ -219,10 +218,10 @@ token 只拼进本次 push 的 URL，不写进 `.git/config`。
 | 部署 / 升级 / 备份 / 排障 / 配置 | `docs/operations/` |
 | 数据模型 | `docs/data-model.md` |
 | 商业支持与法务（服务目录 / SLA / 隐私 / 商标） | `docs/commercial/`、`docs/legal/`、`TRADEMARK.md` |
-| 整体架构与技术选型 | `zebra-agent/docs/ARCHITECTURE.md` |
-| 平台里到底有哪些 AI 能力、边界在哪 | `zebra-agent/docs/AI-NATIVE.md` |
-| 怎么运行、怎么排障、运维约定 | `zebra-agent/docs/OPERATIONS.md` |
-| 后续规划与复基线 | `zebra-agent/docs/ROADMAP.md` |
+| 整体架构与技术选型 | [`zebra-agent/docs/ARCHITECTURE.md`](https://github.com/ZebraOps/zebra-agent/blob/main/docs/ARCHITECTURE.md) |
+| 平台里到底有哪些 AI 能力、边界在哪 | [`zebra-agent/docs/AI-NATIVE.md`](https://github.com/ZebraOps/zebra-agent/blob/main/docs/AI-NATIVE.md) |
+| 怎么运行、怎么排障、运维约定 | [`zebra-agent/docs/OPERATIONS.md`](https://github.com/ZebraOps/zebra-agent/blob/main/docs/OPERATIONS.md) |
+| 后续规划与复基线 | [`zebra-agent/docs/ROADMAP.md`](https://github.com/ZebraOps/zebra-agent/blob/main/docs/ROADMAP.md) |
 | 演示栈怎么用 / 怎么改 | `demo/README.md` |
 | 演示栈怎么做的、踩过哪些坑 | `demo/MAKING-OF.md` |
 | 怎么同步到 GitHub / 推送前清理了什么 | `docs/GITHUB.md` |
@@ -253,7 +252,7 @@ bash demo/verify.sh '<admin口令>'    # 或显式传
 - 演示栈**不连**真 Jenkins / Harbor / K8s，发布类操作会明确报错而不是静默成功。
 - 模型是桩：embedding 只反映字面重合，不能用来评估检索质量。
 - 演示数据（项目 / 应用 / 任务）是造的，不指向真实仓库。
-- 所有口令、JWT secret、内部令牌都是演示假值，写在 compose 默认值与 `.env.demo.example` 里。
+- 所有口令、JWT secret、内部令牌都是演示假值，写在 compose 默认值与 `demo/.env.demo.example` 里。
 
 ## 📄 License
 

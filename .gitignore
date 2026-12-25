@@ -8,4 +8,4 @@
 # node/npm 就能起完整演示。改了 ZebraAdmin 之后跑 `bash demo/build-web.sh` 重新出包再提交。
 
 # 内部材料：公开镜像时不要带出去（见 docs/internal/README.md）
-# docs/internal/
+docs/internal/
