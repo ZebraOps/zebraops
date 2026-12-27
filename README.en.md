@@ -7,7 +7,7 @@ English | [中文](./README.md)
 This repository is the **front door of ZebraOps**: a project overview, platform-wide operations and governance docs, plus a synced demo stack that brings the whole platform up with one command.
 
 - Want to see the platform or demo it to a colleague? Jump to [Quick start](#-quick-start). No model API key is required.
-- Want to change the code? See the [repository map](#️-repository-map); this repository implements no service logic.
+- Want to change the code? See the [repository map](#-repository-map); this repository implements no service logic.
 
 > Business code is **not here**. This repo holds platform docs and synced demo orchestration (Compose / Dockerfile / seed data / verification script, synced from [`zebra-demo`](https://github.com/ZebraOps/zebra-demo)); images build from the sibling service repositories.
 
@@ -28,7 +28,7 @@ This repository is the **front door of ZebraOps**: a project overview, platform-
 | [ZebraDemo](https://github.com/ZebraOps/zebra-demo) | One-command demo stack source (13 containers, seed, acceptance) | 8080 (demo) |
 | [**zebraops**](https://github.com/ZebraOps/zebraops) | Project front door, operations & governance docs, synced demo stack | — |
 
-> **Distinctive Clarity, Masterful Operations** — Maintained by **ZebraOps / 斑马运维** (10+ years front-line SRE).
+> **Distinctive Clarity, Masterful Operations** — Maintained by **ZebraOps / 斑马运维** (10+ years front-line SRE) · WeChat Official Account: **名笔记 (mingnotes)**.
 
 ![ZebraOps Console & Agent Interface](./evidence/03-agent-console.png)
 
@@ -40,13 +40,13 @@ ZebraOps is an integrated operations platform for DevOps and SRE teams. It puts 
 |---|---|---|
 | Permissions | Organizations, positions, roles, menus, function points (authorized by `method + uri`), project- and collection-scoped data permissions | ZebraRBAC |
 | Single entry | Dynamic routing, JWT validation, allow-lists, per-request access logs (30 days read / 180 days write, archived before deletion) | ZebraGateway |
-| Release center | Repository → application → templates → environment → release task, with preflight, DryRun, snapshots and diff, rollback and a production approval gate | ZebraCICD |
+| Release center | Repository → application → templates → environment → release task, with preflight, DryRun, snapshots & diff, rollback, production approval gate, **post-deploy watch window guard** and **SHA-256 evidence receipts** | ZebraCICD |
 | Infrastructure | Kubernetes cluster/workload workbench, Linux nodes, container terminal, image registries, Git servers | ZebraCICD |
-| Knowledge base | Ingestion → structured chunking → hybrid vector + keyword retrieval → rerank → cited answers, versions and rollback (28 business endpoints) | ZebraRAG |
-| AI tool surface | 287 routes → 270 actions / 46 contract tools (`read 13 / write 8 / destructive 25`; MCP adds 4 control-plane + 1 `rag_query` = 51); writes need approval, verification and a rollback path | ZebraAgent (MCP) |
-| Xiaoma assistant | Built-in chat assistant that reads real data, calls tools, returns a confirmation card for writes, and connects external MCP servers | ZebraAgent (assistant) |
-| Governance | Global logs, hot-reloaded platform settings (`platform_config`, 30 items), audit replay, incident and approval centers | ZebraAgent (agent_api) + ZebraAdmin |
-| Alerting | Alert intake/normalization/dedup/suppression/routing/on-call/aggregation — triggers, never executes remediation | ZebraAlert |
+| Knowledge base | Ingestion (`draft` documents excluded from online retrieval) → structured chunking → hybrid vector + keyword retrieval → rerank → cited answers, version rollback & RAG quality dashboard | ZebraRAG |
+| AI tool surface | **367 business routes** (`cicd 177 / rbac 93 / alert 63 / gateway 17 / job 17`) → **338 actions / 67 contract tools** (`read 21 / write 12 / destructive 34`; MCP adds 4 control-plane + 1 `rag_query` = **72**, or `65 / 70` in read-only mode); **179 writes** need approval, verification and a rollback path | ZebraAgent (MCP) |
+| Xiaoma assistant | Built-in chat assistant that reads real data, calls tools, returns a confirmation card for writes, supports 1-click `[现场证据]` triage and connects external MCP servers | ZebraAgent (assistant) |
+| Governance | Global logs, hot-reloaded platform settings (`platform_config`, **35 items** across 7 groups), audit replay (SHA-256 evidence receipts & `draft` postmortem generation), incident center, **unified 3-in-1 approval center**, **interactive 4-view topology**, **4-layer blast-radius inspector**, fallback model failover & **30-day unified billing / budget read-only circuit breaker** | ZebraAgent (agent_api) + ZebraAdmin |
+| Alerting | Alert intake/normalization/dedup/suppression/routing/on-call/aggregation, topology impact correlation jump, **20 standard playbooks + 11 troubleshooting skills** asset pack & zero-side-effect dry-run drills — triggers, never executes remediation | ZebraAlert |
 | Scheduling | Thin scheduler kernel: cron/interval, multi-step orchestration (with parallel groups), approval, risk grading and exponential backoff | ZebraJob |
 | Console | React 19 + antd 5 admin UI (7 top-level menu groups / 46 page menu items (58 menu nodes total) / 52 page routes (76 route definitions total)) | ZebraAdmin |
 | Website | React 18 + Vite 6, 4 standalone HTML entries, bilingual, hosted on Cloudflare Workers static assets | ZebraWeb |
@@ -54,7 +54,7 @@ ZebraOps is an integrated operations platform for DevOps and SRE teams. It puts 
 **On "AI"**: the model-backed parts are the knowledge-base LLM (RAG) and the Xiaoma assistant. The tool surface is deterministic code invoked over MCP by an external harness; the platform makes no autonomous judgments. The demo stub proves the wiring, not model quality.
 
 > Scale figures are a **measured snapshot** (`2026-12` baseline, source `zebra-agent/docs/CAPABILITY-PLAN.md`):
-> 287 routes / 270 actions / 46 contract tools (51 MCP tools total) / 144 writes / 126 verification rules (`strong 47 / medium 13 / weak 66`) + 18 declared unverifiable / 0 uncovered.
+> **367 business routes** (`cicd 177 / rbac 93 / alert 63 / gateway 17 / job 17`; 29 excluded) / **338 exposed actions** (`read 159 / write 131 / destructive 48` → **179 non-read-only actions**) / **67 contract tools** (**72 MCP tools** total; `65 / 70` in read-only mode) / **149 generated verification rules** (`strong 112 / medium 15 / weak 22`, capped `<= 25`) + **30 explicitly unverifiable** = **179** (0 uncovered; runtime 3-file merged deduplicated = **154**) / **20 standard playbooks + 11 skills** / **35 hot-reloaded settings**.
 > Re-run the extraction script when routes change — README, website and the capability doc must share one source.
 
 ## 📦 What the demo stack contains
@@ -68,7 +68,7 @@ ZebraOps is an integrated operations platform for DevOps and SRE teams. It puts 
 | `demo-rbac` / `demo-cicd` / `demo-rag` / `demo-agent-api` / `demo-xiaoma` / `demo-stub` | 5122–5126 / 5199 | Six service processes + model stub |
 | `demo-alert` | 5127 | Alert intake / governance / correlation / notification / runbook triggering |
 | `demo-job` | 5128 | Scheduler: conditions, verification, human approval (seeds standard platform jobs on boot) |
-| `demo-slow` | — (container network only, 5133) | Slow endpoint: real timeouts for step retries and exponential backoff |
+| `demo-slow` | — (container network only, 5133) | In-network slow benchmark endpoint (`demo/slow_endpoint.py`): sleeps `1.0s` (`SLOW_DELAY=1.0`) and returns `HTTP 200 {"ok":true}` to quantitatively measure parallel step-group speedup vs serial execution in `verify.sh` / `demo_flow.py` |
 | `demo-postgres` / `demo-redis` | 55432 / 56379 | PostgreSQL 16 (6 business databases + default `postgres`, 7 total) + Redis 7 |
 
 Verification (two reproducible commands):
@@ -78,7 +78,7 @@ bash demo/verify.sh          # 13 assertion sections; exits 0 only when all pass
 python scripts/demo_flow.py  # 5-minute storyline: ingest → noise reduction → parallel orchestration (--keep to inspect UI)
 ```
 
-`demo/verify.sh` runs **13 sections**, each printing `OK` / `FAIL`, and only judges the exit code at the end: service `/health` (5121–5128 all 200), login & RBAC permissions, release-center data, Xiaoma SSE chat, frontend (8080/login 200), the alert pipeline (ingest → id=N, severity P1), the mapping wizard, noise-to-silence drafts, holiday batches, parallel groups with slow-endpoint retries, and scheduler status.
+`demo/verify.sh` runs **13 sections**, each printing `OK` / `FAIL`, and only judges the exit code at the end: ① service health (`5121–5127` `/health`, `5128` `/job/health`, and in-network `slow:5133/hook` all 200); ② unauthenticated gateway `401` interception; ③ login JWT issuance; ④ `/rbac/authorization` permissions; ⑤ release-center applications; ⑥ Xiaoma SSE chat (`event: answer`); ⑦ frontend (`8080/login` 200); ⑧ alert pipeline (ingest → `id=N`, severity `P1`); ⑨ field-mapping wizard infer + dry-run preview; ⑩ noise-to-silence draft hit count; ⑪ holiday batch import & cleanup; ⑫ parallel step-group speedup vs serial `duration_ms` against `slow:5133/hook` + non-contiguous group `400` validation; ⑬ scheduler jobs & pending approvals queue.
 
 > Two fixed pitfalls: ① the gateway strips its prefix — `/alert/health` is forwarded as `/health`, so ZebraAlert/ZebraJob `rewrite` is the prefix itself (`/alert`, `/job`), otherwise every proxied call is a 404; ② on Windows/MSYS, curl with Chinese JSON returns 400, so the verification script uses ASCII summaries.
 
@@ -92,24 +92,24 @@ python scripts/demo_flow.py  # 5-minute storyline: ingest → noise reduction �
                         └──────┬──────┘
                                │ /rbac /cicd /rag /agent/api /assistant /alert /job
                         ┌──────▼──────┐
-                        │demo-gateway │ 5121 · JWT validation + dynamic routes (DB-stored, 30s hot reload)
-                        └──┬───┬───┬──┘
-         ┌───────────┬─────┘   │   └─────┬─────────────┬────────────┐
-    ┌────▼────┐ ┌────▼─────┐ ┌─▼────────┐│        ┌────▼─────┐ ┌────▼─────┐
-    │demo-rbac│ │demo-cicd │ │ demo-rag ││        │demo-alert│ │ demo-job │
-    │  5122   │ │   5123   │ │   5124   ││        │   5127   │ │   5128   │
-    └────┬────┘ └──┬────┬──┘ └──┬────┬──┘│        └────┬─────┘ └──┬────┬──┘
-         │         │    │       │    │   │             │          │    │
-         │    ┌────▼─┐  │       │  ┌─▼───▼─────┐       │          │ ┌──▼──────┐
-         │    │redis │  │       │  │ demo-stub │ 5199  │          │ │demo-slow│
-         │    │56379 │  │       │  │stub model │       │          │ │in-net   │
-         │    └──────┘  │       │  └─────▲─────┘       │          │ │  5133   │
-         │              │       │        │             │          │ └─────────┘
-         │              │   ┌───┴────────┴───┐         │          │
-         │              │   │ demo-agent-api │ 5125    │          │
-         │              │   │ demo-xiaoma    │ 5126    │          │
-         │              │   └───────┬────────┘         │          │
-         └──────────────┴───────────┼──────────────────┴──────────┘
+                        │demo-gateway │◄──────────────────┐ 5121 · JWT validation + dynamic routes (DB-stored, 30s hot reload)
+                        └──┬───┬───┬──┘                   │
+         ┌───────────┬─────┘   │   └─────┬─────────────┬──┼─────────┐
+    ┌────▼────┐ ┌────▼─────┐ ┌─▼────────┐│        ┌────▼──▲──┐ ┌────▼─────┐
+    │demo-rbac│ │demo-cicd │ │ demo-rag ││        │demo-alert│◄┤ demo-job │
+    │  5122   │ │   5123   │ │   5124   ││        │   5127   ├─►   5128   │
+    └────┬────┘ └──┬────┬──┘ └──┬────┬──┘│        └────┬──┬──┘ └──┬────┬──┘
+         │         │    │       │    │   │             │  │       │    │
+         │    ┌────▼─┐  │       │  ┌─▼───▼─────┐       │  │       │ ┌──▼──────┐
+         │    │redis │  │       │  │ demo-stub │ 5199  │  │       │ │demo-slow│
+         │    │56379 │  │       │  │stub model │       │  │       │ │in-net   │
+         │    └──────┘  │       │  └─────▲─────┘       │  │       │ │  5133   │
+         │              │       │        │             │  │       │ └─────────┘
+         │              │   ┌───┴────────┴───┐         │  │       │
+         │              │   │ demo-agent-api │◄────────┘  │ 5125  │
+         │              │   │ demo-xiaoma    │ 5126       │       │
+         │              │   └───────┬────────┘            │       │
+         └──────────────┴───────────┼─────────────────────┴───────┘
                                     ▼
                      ┌──────────────────────────────┐
                      │ demo-postgres :55432 (PG 16) │
@@ -118,12 +118,16 @@ python scripts/demo_flow.py  # 5-minute storyline: ingest → noise reduction �
                      │ zebra_rag / zebra_alert /    │
                      │ zebra_job (+ postgres DB)    │
                      └──────────────────────────────┘
+  Cross-service wiring for demo-alert (5127):
+  • ZEBRA_ALERT_JOB_URL=http://job:5128 (playbook trigger <-> ZEBRA_JOB_ALERT_URL callback)
+  • ZEBRA_ALERT_TOPOLOGY_URL=http://agent-api:5125/api/topology (blast-radius & dependency correlation)
+  • ZEBRA_ALERT_RBAC_URL=http://gateway:5121 (queries users/on-call via gateway with demo service credentials)
 ```
 
 ## 🚀 Quick start
 
 Prerequisites: the service source repositories on the same machine (the demo builds from them).
-Default layout = the service repos are siblings of this repo (the sibling directory holds `zebra-gateway` / `zebra-cicd` / `zebra-rbac` / `zebra-rag` / `zebra-admin` / `zebra-agent` / `zebra-alert` / `zebra-job` …).
+Default layout = the service repos are siblings of this repo; `demo/up.sh` automatically probes both PascalCase (`ZebraGateway` …) and kebab-case (`zebra-gateway` / `zebra-cicd` / `zebra-rbac` / `zebra-rag` / `zebra-admin` / `zebra-agent` / `zebra-alert` / `zebra-job` …) sibling directories.
 
 If your layout differs, point at it with absolute paths (Compose resolves relative paths in `docker-compose.demo.yml` from `demo/`):
 
@@ -140,7 +144,7 @@ bash demo/up.sh
 
 Open <http://127.0.0.1:8080> and log in as **admin / demo-admin-2026**.
 
-Verify (**13 sections** end to end: health / login / permissions / release-center data / Xiaoma SSE / frontend / alert pipeline / mapping wizard / noise silence / holiday batch / parallel group & slow-endpoint retry / scheduler status):
+Verify (**13 sections** end to end: `5121–5127 /health` + `5128 /job/health` + `slow:5133/hook` / unauthenticated `401` interception / login / permissions / release-center data / Xiaoma SSE / frontend / alert pipeline / mapping wizard / noise silence / holiday batch / parallel step-group speedup & `400` validation / scheduler jobs & pending approvals queue):
 
 ```bash
 bash demo/verify.sh
@@ -172,7 +176,7 @@ The site itself is a plain static bundle served from **Cloudflare Workers static
 |---|---|---|---|
 | 1 | **zebraops** (this repo) | Project front door + synced demo stack + platform operations & governance docs | `bash demo/up.sh` |
 | 2 | [zebra-demo](https://github.com/ZebraOps/zebra-demo) | One-command demo stack source (13-container orchestration / seed / 13-section acceptance) | Edit demo stack here |
-| 3 | [zebra-agent](https://github.com/ZebraOps/zebra-agent) | Tool surface (46 contract / 51 MCP tools), control-plane API, Xiaoma assistant, architecture docs | "What does the AI actually do" |
+| 3 | [zebra-agent](https://github.com/ZebraOps/zebra-agent) | Tool surface (67 contract / 72 MCP tools), control-plane API, Xiaoma assistant, architecture docs | "What does the AI actually do" |
 | 4 | [zebra-alert](https://github.com/ZebraOps/zebra-alert) | Alert intake and response: normalization / dedup / suppression / routing / on-call / aggregation | The alert line |
 | 5 | [zebra-job](https://github.com/ZebraOps/zebra-job) | Thin scheduler: cron / interval, multi-step orchestration, approval and risk grading | The execution surface for scheduled tasks and self-healing |
 | 6 | [zebra-rbac](https://github.com/ZebraOps/zebra-rbac) | Unified permissions: organizations / roles / function points / data scopes | Everything "can I click it" goes through here |
